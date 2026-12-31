@@ -2,9 +2,9 @@
   {
     "id": "sangokushi-shinsen-tools",
     "name": "三國志 真戦 攻略支援ツール",
-    "description": "日本版の非公式武将辞典。検索・能力比較・ランキング。名簿252件・戦法160件を部分収録したベータ版。",
+    "description": "日本版の非公式武将辞典。検索・能力比較・ランキング。名簿263件・戦法264件を部分収録したベータ版。",
     "category": "ゲーム攻略",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "beta",
     "url": "https://mabutics.github.io/sangokushi-shinsen-tools/",
     "githubUrl": "https://github.com/mabutics/sangokushi-shinsen-tools"

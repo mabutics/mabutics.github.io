@@ -1,5 +1,7 @@
 # Web Applications 仕様書
 
+本文書はWeb Applicationsポータル自体の要求仕様を定義する。個別Webアプリに共通する開発・公開方針についてはDEVELOPMENT.mdを参照すること。
+
 ## 目的と構成
 日本語の総合Webアプリポータル。公開先は https://mabutics.github.io/ 。
 各アプリは原則独立リポジトリとGitHub Pagesプロジェクトサイトで運用する。

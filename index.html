@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="日々を少し便利にするWebアプリケーションのポータル。">
+<title>Web Applications</title>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="header wrap"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">W.</span> Web Applications</a><nav aria-label="サイト"><a href="https://github.com/mabutics/mabutics.github.io">GitHub ↗</a><button id="theme" type="button" aria-label="ダークモードに切り替え">◐ <span>テーマ</span></button></nav></header>
+<main id="main" class="wrap">
+<section class="hero"><p class="eyebrow">MABUTICS / APPLICATION PORTAL</p><h1>日々に、小さな便利を。</h1><p class="lead">つくったアプリを、ひとつの場所に。<br>ブラウザから使えるWebアプリケーションをお届けします。</p><div class="hero-line"><span class="dot"></span> 少しずつ、できることを増やしていきます。</div><div class="orb" aria-hidden="true"><span>W</span></div></section>
+<section class="catalog" aria-labelledby="catalog-title"><div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2 id="catalog-title">アプリケーション <span id="total" class="count">0</span></h2></div><p>必要なツールを、ここから。</p></div>
+<div class="filters"><div class="search-field"><label for="search">アプリを検索</label><input id="search" type="search" placeholder="名前やキーワードで検索" autocomplete="off"></div><div class="category-field"><label for="category">カテゴリ</label><select id="category"><option value="">すべてのカテゴリ</option></select></div></div>
+<p id="results" class="result-note" role="status" aria-live="polite">読み込み中…</p><div id="apps" class="grid"></div>
+<div id="empty" class="empty" hidden><div class="empty-icon" aria-hidden="true">＋</div><h3 id="empty-title"></h3><p id="empty-description"></p><button id="reset" type="button" hidden>絞り込みをリセット</button><button id="retry" type="button" hidden>再読み込み</button></div>
+<noscript><p class="empty">アプリ一覧の表示にはJavaScriptを有効にしてください。</p></noscript>
+</section>
+<aside class="about"><span class="about-mark" aria-hidden="true">↗</span><div><h2>このポータルについて</h2><p>各アプリは独立したプロジェクトとして開発・公開しています。<br>ソースコードや更新履歴はGitHubからご覧いただけます。</p></div><a href="https://github.com/mabutics">GitHubを見る ↗</a></aside>
+</main><footer class="wrap"><span>Web Applications</span><span>Built with curiosity. Hosted on GitHub Pages.</span></footer>
+</body></html>

@@ -1,0 +1,12 @@
+const {test} = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const portal = require("../app.js");
+const app = {id:"test-app",name:"テスト ＡＢＣ",description:"便利な時計",category:"日常",version:"1.0.0",status:"published",url:"https://mabutics.github.io/test/",githubUrl:"https://github.com/mabutics/test"};
+test("登録データは有効",()=>portal.validate(JSON.parse(fs.readFileSync(path.join(__dirname,"../apps.json"),"utf8"))));
+test("空配列と正常な状態を許可",()=>{ assert.deepEqual(portal.validate([]),[]); for(const status of Object.keys(portal.statuses)) assert.equal(portal.validate([{...app,status}]).length,1); });
+test("検索は全半角と英字大小を正規化しカテゴリと組み合わせる",()=>{ assert.equal(portal.filter([app],"abc","日常").length,1); assert.equal(portal.filter([app],"時計","").length,1); assert.equal(portal.filter([app],"abc","仕事").length,0); assert.equal(portal.filter([app],"存在しない","").length,0); });
+test("不正データと重複IDを拒否",()=>{for(const data of [{},[null],[{...app,name:""}],[app,app],[{...app,status:"unknown"}],[{...app,id:"../bad"}]]) assert.throws(()=>portal.validate(data));});
+test("危険URLと偽GitHubを拒否",()=>{for(const url of ["javascript:alert(1)","http://example.com","https://user:pass@example.com","/relative"]) assert.equal(portal.safeUrl(url),null); assert.equal(portal.safeUrl("https://github.com.evil.test/a",true),null);});
+test("公開にはURL必須、開発中は省略可能",()=>{ assert.throws(()=>portal.validate([{...app,url:null}])); assert.equal(portal.validate([{...app,status:"development",url:null}]).length,1); });
